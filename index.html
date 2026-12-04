@@ -200,9 +200,24 @@
     <script>
       fbq('trackSingle', '1209036154883245', 'ViewContent');
 
-      document.querySelector('.vsl-cta .buylink').addEventListener('click', function () {
+      const checkoutButton = document.querySelector('.esconder .vsl-cta .buylink');
+
+      function trackCheckout() {
         fbq('trackSingle', '1209036154883245', 'InitiateCheckout');
-      });
+      }
+
+      checkoutButton.addEventListener('click', trackCheckout);
+
+      if (window.location.hash === '#test-ic') {
+        const testOffer = document.createElement('section');
+        testOffer.className = 'vsl-cta';
+        testOffer.setAttribute('aria-label', 'Checkout test');
+
+        const testButton = checkoutButton.cloneNode(true);
+        testButton.addEventListener('click', trackCheckout);
+        testOffer.appendChild(testButton);
+        document.querySelector('.vsl-video').before(testOffer);
+      }
     </script>
 
     <section class="comments vsl-comments">
