@@ -81,6 +81,15 @@
 
     <link rel="stylesheet" href="assets/main/css/vsl-kit.css" />
     <link rel="stylesheet" href="assets/pages/vsl/css/style.css" />
+    <style>
+      .vsl-cta--early .vsl-cta__button {
+        opacity: 1;
+      }
+
+      body.is-revealed .vsl-cta--early {
+        display: none;
+      }
+    </style>
 
     <!-- H&W: vturb.min.js opens .esconder at #video[data-vdelay];
        affiliate-trackcontrol carries every URL param onto a.buylink (what the
@@ -154,12 +163,6 @@
       </div>
     </section>
 
-    <section class="vsl-cta" aria-label="Claim your bottles">
-        <a class="vsl-cta__button buylink" href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&affid=aff_8468686" title="3 + 3 Bottles"
-          ><span data-fit-line>CLAIM MY BOTTLES NOW</span></a
-        >
-    </section>
-
     <section class="vsl-video">
       <div class="wrap vsl-video__gutter">
         <div class="vsl-video__box" id="video" data-vdelay="3208" data-stage>
@@ -174,6 +177,12 @@
           <script>var s=document.createElement("script");s.src="https://scripts.converteai.net/8aa6c6ac-46cf-4690-add0-cb453ebdb6f0/players/6aea1cb8a02a8f878e283863/v4/player.js",s.async=!0,document.head.appendChild(s);</script>
         </div>
       </div>
+    </section>
+
+    <section class="vsl-cta vsl-cta--early" aria-label="Claim your bottles">
+      <a class="vsl-cta__button buylink" href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&affid=aff_8468686" title="3 + 3 Bottles"
+        ><span data-fit-line>CLAIM MY BOTTLES NOW</span></a
+      >
     </section>
 
     <!-- Offer. Opened by vturb.min.js at data-vdelay (53:28). -->
