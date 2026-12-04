@@ -154,6 +154,11 @@
       </div>
     </section>
 
+    <section class="vsl-cta" aria-label="Claim your bottles">
+        <a class="vsl-cta__button buylink" href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&affid=aff_8468686" title="3 + 3 Bottles"
+          >
+    </section>
+
     <section class="vsl-video">
       <div class="wrap vsl-video__gutter">
         <div class="vsl-video__box" id="video" data-vdelay="3208" data-stage>
@@ -200,24 +205,13 @@
     <script>
       fbq('trackSingle', '1209036154883245', 'ViewContent');
 
-      const checkoutButton = document.querySelector('.esconder .vsl-cta .buylink');
-
       function trackCheckout() {
         fbq('trackSingle', '1209036154883245', 'InitiateCheckout');
       }
 
-      checkoutButton.addEventListener('click', trackCheckout);
-
-      if (window.location.hash === '#test-ic') {
-        const testOffer = document.createElement('section');
-        testOffer.className = 'vsl-cta';
-        testOffer.setAttribute('aria-label', 'Checkout test');
-
-        const testButton = checkoutButton.cloneNode(true);
-        testButton.addEventListener('click', trackCheckout);
-        testOffer.appendChild(testButton);
-        document.querySelector('.vsl-video').before(testOffer);
-      }
+      document.querySelectorAll('.vsl-cta .buylink').forEach(function (button) {
+        button.addEventListener('click', trackCheckout);
+      });
     </script>
 
     <section class="comments vsl-comments">
