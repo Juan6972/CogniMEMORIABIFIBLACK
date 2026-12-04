@@ -12,18 +12,20 @@
       gtag('js', new Date());
     </script>
     <!-- End Google Tag Manager -->
-    <!-- UTMify Pixel -->
+    <!-- Meta Pixel Code -->
     <script>
-      window.pixelId = "6aea1ed5cf602e0734fc5214";
-      (function () {
-        var script = document.createElement("script");
-        script.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
-        script.async = true;
-        script.defer = true;
-        (document.head || document.documentElement).appendChild(script);
-      })();
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1209036154883245');
+      fbq('track', 'PageView');
     </script>
-    <!-- End UTMify Pixel -->
+    <!-- End Meta Pixel Code -->
     <!-- UTMify Taboola Pixel -->
     <script>
       window.taboolaPixelId = "6aee035b75d009fc6e2a6501";
@@ -93,7 +95,11 @@
   </head>
 
   <!-- TODO checkout: the real href on a.buylink; with it, decide whether the
-     page takes TrackControl (platform class + data-funnel on <body>). -->
+     page takes TrackControl (platform class + data-funnel on <body>
+    <!-- Meta Pixel fallback -->
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1209036154883245&amp;ev=PageView&amp;noscript=1"
+      alt=""></noscript>). -->
   <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMLV4C8P"
