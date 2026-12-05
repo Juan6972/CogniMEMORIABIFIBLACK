@@ -23,7 +23,9 @@
       s.parentNode.insertBefore(t,s)}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '1209036154883245');
-      fbq('track', 'PageView');
+      fbq('init', '1176568131729322');
+      fbq('trackSingle', '1209036154883245', 'PageView');
+      fbq('trackSingle', '1176568131729322', 'PageView');
     </script>
     <!-- End Meta Pixel Code -->
     <!-- UTMify Taboola Pixel -->
@@ -107,7 +109,10 @@
     <!-- Meta Pixel fallback -->
     <noscript><img height="1" width="1" style="display:none"
       src="https://www.facebook.com/tr?id=1209036154883245&amp;ev=PageView&amp;noscript=1"
-      alt=""></noscript>
+      alt="">
+      <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1176568131729322&amp;ev=PageView&amp;noscript=1"
+        alt=""></noscript>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMLV4C8P"
       height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
@@ -172,6 +177,7 @@
           <script>
             document.querySelector('vturb-smartplayer').addEventListener('video:play', function () {
               fbq('trackSingleCustom', '1209036154883245', 'VideoStart');
+              fbq('trackSingleCustom', '1176568131729322', 'VideoStart');
             }, { once: true });
           </script>
           <script>var s=document.createElement("script");s.src="https://scripts.converteai.net/8aa6c6ac-46cf-4690-add0-cb453ebdb6f0/players/6aea1cb8a02a8f878e283863/v4/player.js",s.async=!0,document.head.appendChild(s);</script>
@@ -217,6 +223,7 @@
 
       function trackCheckout() {
         fbq('trackSingle', '1209036154883245', 'InitiateCheckout');
+        fbq('trackSingle', '1176568131729322', 'InitiateCheckout');
       }
 
       document.querySelectorAll('.vsl-cta .buylink').forEach(function (button) {
