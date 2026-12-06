@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script defer src="https://traqueamento-click-profit-red.vercel.app/tracker.js" data-key="d81545f84325fa5e797dcc68ce6ee556d317f0b72940de52" data-lander="CogniClear"></script>
     <!-- Google Tag Manager -->
     <script>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -22,9 +23,7 @@
       t.src=v;s=b.getElementsByTagName(e)[0];
       s.parentNode.insertBefore(t,s)}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1209036154883245');
       fbq('init', '1176568131729322');
-      fbq('trackSingle', '1209036154883245', 'PageView');
       fbq('trackSingle', '1176568131729322', 'PageView');
     </script>
     <!-- End Meta Pixel Code -->
@@ -107,9 +106,7 @@
 
   <body>
     <!-- Meta Pixel fallback -->
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1209036154883245&amp;ev=PageView&amp;noscript=1"
-      alt="">
+    <noscript>
       <img height="1" width="1" style="display:none"
         src="https://www.facebook.com/tr?id=1176568131729322&amp;ev=PageView&amp;noscript=1"
         alt=""></noscript>
@@ -176,8 +173,12 @@
           </vturb-smartplayer>
           <script>
             document.querySelector('vturb-smartplayer').addEventListener('video:play', function () {
-              fbq('trackSingleCustom', '1209036154883245', 'VideoStart');
               fbq('trackSingleCustom', '1176568131729322', 'VideoStart');
+              if (window.tracker) {
+                window.tracker.ready().then(function () {
+                  if (window.fbq) fbq('trackSingleCustom', '1209036154883245', 'VideoStart');
+                });
+              }
             }, { once: true });
           </script>
           <script>var s=document.createElement("script");s.src="https://scripts.converteai.net/8aa6c6ac-46cf-4690-add0-cb453ebdb6f0/players/6aea1cb8a02a8f878e283863/v4/player.js",s.async=!0,document.head.appendChild(s);</script>
@@ -186,7 +187,7 @@
     </section>
 
     <section class="vsl-cta vsl-cta--early" aria-label="Claim your bottles">
-      <a class="vsl-cta__button buylink" href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&affid=aff_8468686" title="3 + 3 Bottles"
+      <a class="vsl-cta__button buylink" data-track="cta" href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&amp;affid=aff_8468686" title="3 + 3 Bottles"
         ><span data-fit-line>CLAIM MY BOTTLES NOW</span></a
       >
     </section>
@@ -194,7 +195,7 @@
     <!-- Offer. Opened by vturb.min.js at data-vdelay (53:28). -->
     <div class="esconder" data-reveal-scroll="top" data-reveal-scroll-delay="780">
       <section class="vsl-cta" aria-label="Claim your bottles">
-        <a class="vsl-cta__button buylink" href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&affid=aff_8468686" title="3 + 3 Bottles"
+        <a class="vsl-cta__button buylink" data-track="cta" href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&amp;affid=aff_8468686" title="3 + 3 Bottles"
           ><span data-fit-line>CLAIM MY BOTTLES NOW</span></a
         >
         <p
@@ -219,12 +220,15 @@
     </div>
 
     <script>
-      fbq('trackSingle', '1209036154883245', 'ViewContent');
       fbq('trackSingle', '1176568131729322', 'ViewContent');
 
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.tracker) window.tracker.event('content_view');
+      }, { once: true });
+
       function trackCheckout() {
-        fbq('trackSingle', '1209036154883245', 'InitiateCheckout');
         fbq('trackSingle', '1176568131729322', 'InitiateCheckout');
+        if (window.tracker) window.tracker.event('initiate_checkout');
       }
 
       document.querySelectorAll('.vsl-cta .buylink').forEach(function (button) {
