@@ -12,7 +12,7 @@
   --font-fb: Helvetica, Arial, sans-serif;
 
   --vsl-player-w: min(400px, 90vw);
-  --vsl-player-ratio: 0.8;
+  --vsl-player-ratio: 0.5625;
   --vsl-stage-reserve: 160px;
   /* at the pitch: headline, button and stock line on the same screen */
   --vsl-pitch-reserve: 250px;
@@ -217,12 +217,12 @@ body.is-revealed .vsl-video__box,
 body.is-revealed.is-stripped .vsl-video__box {
   --stage-w: var(--vsl-player-w);
   max-width: var(--vsl-player-w);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 9 / 16;
 }
 
-/* Fit the native 9:16 stream inside the 4:5 frame without clipping controls. */
-#video vturb-smartplayer {
-  max-width: 70.3125% !important;
+/* Keep the tall player in flow so the lower offer remains reachable. */
+body.is-stripped .vsl-video {
+  position: relative;
 }
 
 body.is-stripped .vsl-video__gutter {
