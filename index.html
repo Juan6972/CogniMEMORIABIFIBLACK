@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script
       src="https://utmprism.desenvcp.eu/tracking.js?v=Ra76Aj7OwR4M00hebTfI7ImMtFruAeHNFm4paE1H5Xk"
       data-utmprism-campaign="6613616d-f0d9-4547-ba42-a61cadcc743b"
@@ -58,7 +60,6 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", "z8222vwk4w");
     </script>
-    <meta charset="utf-8" />
     <!-- VTurb timing mark: has to run before anything else, it is the origin
        the panel measures load time against. -->
     <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script
@@ -69,7 +70,6 @@
     
 
   
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Elon Musk Reveals The 15-Second Vicks Trick For Memory Loss and Dementia!</title>
 
@@ -87,6 +87,51 @@
     <link rel="stylesheet" href="assets/main/css/vsl-kit.css" />
     <link rel="stylesheet" href="assets/pages/vsl/css/style.css" />
     <style>
+      /* Scale text when a phone requests a desktop layout. */
+      @media (pointer: coarse) and (min-width: 601px) and (max-width: 1024px) and (orientation: portrait) {
+        .headline.vsl-headline h1,
+        body.is-stripped .headline.vsl-headline h1,
+        body.is-revealed .headline.vsl-headline h1 {
+          font-size: 5.8vw;
+        }
+
+        .headline .headline__date { font-size: 3.2vw; }
+        .vsl-cta .vsl-cta__button {
+          font-size: 5vw;
+          min-height: 15vw;
+        }
+      }
+
+      /* Native portrait video on phones, including wide touch viewports. */
+      @media (max-width: 600px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
+        :root {
+          --vsl-player-w: 95vw;
+          --vsl-player-ratio: 0.5625;
+        }
+
+        .headline > .wrap,
+        .wrap.vsl-video__gutter,
+        body.is-stripped .vsl-video__gutter,
+        .vsl-cta {
+          width: var(--vsl-player-w);
+          max-width: 100%;
+          padding-inline: 0;
+        }
+
+        #video.vsl-video__box {
+          aspect-ratio: 9 / 16;
+        }
+
+        #video vturb-smartplayer {
+          max-width: 100% !important;
+        }
+
+        /* Let the lower checkout button scroll past the tall video. */
+        body.is-stripped .vsl-video {
+          position: relative;
+        }
+      }
+
       .vsl-cta--above .vsl-cta__button,
       .vsl-cta--early .vsl-cta__button {
         opacity: 1;
