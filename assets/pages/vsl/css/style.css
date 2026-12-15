@@ -11,11 +11,8 @@
   --font-body: "Helvetica Neue", Arial, sans-serif;
   --font-fb: Helvetica, Arial, sans-serif;
 
-  /* 9:16 video. The stage keeps 160px of screen for the comments scrolling
-     under the pinned player. A 9:16 frame only grows where the screen is
-     tall enough (about 850px of usable height for a 390px-wide phone);
-     elsewhere it keeps its size and just pins. */
-  --vsl-player-ratio: 0.5625;
+  --vsl-player-w: min(400px, 83.2vw);
+  --vsl-player-ratio: 0.8;
   --vsl-stage-reserve: 160px;
   /* at the pitch: headline, button and stock line on the same screen */
   --vsl-pitch-reserve: 250px;
@@ -214,7 +211,12 @@ body.is-revealed .vsl-video__box,
 body.is-revealed.is-stripped .vsl-video__box {
   --stage-w: var(--vsl-player-w);
   max-width: var(--vsl-player-w);
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 4 / 5;
+}
+
+/* Fit the native 9:16 stream inside the 4:5 frame without clipping controls. */
+#video vturb-smartplayer {
+  max-width: 70.3125% !important;
 }
 
 body.is-stripped .vsl-video__gutter {
