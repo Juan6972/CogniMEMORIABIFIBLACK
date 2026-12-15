@@ -11,7 +11,7 @@
   --font-body: "Helvetica Neue", Arial, sans-serif;
   --font-fb: Helvetica, Arial, sans-serif;
 
-  --vsl-player-w: min(400px, 83.2vw);
+  --vsl-player-w: min(400px, 90vw);
   --vsl-player-ratio: 0.8;
   --vsl-stage-reserve: 160px;
   /* at the pitch: headline, button and stock line on the same screen */
