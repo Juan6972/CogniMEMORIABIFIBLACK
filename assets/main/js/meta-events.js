@@ -1,7 +1,6 @@
 (() => {
   'use strict';
   const PITCH_SECONDS = 0; // colocar o segundo exato em que a oferta aparece
-  const CHECKOUT_MATCH = 'COLOQUE_AQUI_PARTE_DO_LINK_DO_CHECKOUT';
   const sent = new Set();
   const safe = fn => (...args) => {
     try { return fn(...args); } catch (error) { console.warn(error); }
@@ -25,22 +24,6 @@
     if (safe(() => localStorage.getItem(key))()) return;
     if (send('Purchase', {value, currency:'USD'}, id)) safe(() => localStorage.setItem(key,'1'))();
   }
-
-  let lastClick = -Infinity;
-  const checkout = safe(event => {
-    const link = event.target.closest('a[href]');
-    if (!event.target.closest('[data-cta]') && !(link &&
-        (link.hostname === 'order.wealthpay.io' || link.href.includes(CHECKOUT_MATCH)))) return;
-    const now = performance.now();
-    if (now - lastClick < 1000 || sent.has('InitiateCheckout')) return;
-    lastClick = now;
-    send('InitiateCheckout', {content_name:document.title, value:0.00, currency:'USD'}, 'ic_'+Date.now());
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
-        event.shiftKey || event.altKey || link.hasAttribute('download') ||
-        (link.target && link.target !== '_self') || !/^https?:$/.test(link.protocol)) return;
-    setTimeout(() => { location.href = link.href; }, 200);
-    event.preventDefault();
-  });
 
   function watch() {
     const box = document.getElementById('video');
@@ -95,10 +78,7 @@
     // Somente na página de confirmação, use <body data-order-confirmed>.
     if (document.body.hasAttribute('data-order-confirmed')) return purchase();
     if (!document.querySelector('vturb-smartplayer')) return;
-    const view = () => send('ViewContent', {content_name:document.title, content_type:'product'}, 'vc_'+Date.now());
-    if (document.readyState === 'complete') view();
-    else window.addEventListener('load', view, {once:true});
-    document.addEventListener('click', checkout);
+    // ViewContent e InitiateCheckout ficam só com o Click Profit (mesmo eventID no navegador e na CAPI).
     watch();
   })();
 })();
