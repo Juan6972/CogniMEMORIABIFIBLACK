@@ -29,14 +29,14 @@
     <!-- Taboola Pixel Code -->
     <script type="text/javascript">
       window._tfa = window._tfa || [];
-      window._tfa.push({notify: 'event', name: 'page_view', id: 2129413});
+      window._tfa.push({notify: 'event', name: 'page_view', id: 2144015});
       !function (t, f, a, x) {
         if (!document.getElementById(x)) {
           t.async = 1; t.src = a; t.id = x; f.parentNode.insertBefore(t, f);
         }
       }(document.createElement('script'),
         document.getElementsByTagName('script')[0],
-        'https://cdn.taboola.com/libtrc/unip/2129413/tfa.js',
+        'https://cdn.taboola.com/libtrc/unip/2144015/tfa.js',
         'tb_tfa_script');
     </script>
     <!-- End of Taboola Pixel Code -->
@@ -162,6 +162,11 @@
           </vturb-smartplayer>
           <script>
             document.querySelector('vturb-smartplayer').addEventListener('video:play', function () {
+              window._tfa.push({notify: 'event', name: 'video_play', id: 2144015});
+            }, { once: true });
+          </script>
+          <script>
+            document.querySelector('vturb-smartplayer').addEventListener('video:play', function () {
               if (window.tracker) {
                 window.tracker.ready().then(function (config) {
                   if (config && window.fbq) fbq('trackSingleCustom', '1176568131729322', 'VideoStart');
@@ -214,6 +219,7 @@
       }, { once: true });
 
       function trackCheckout() {
+        window._tfa.push({notify: 'event', name: 'start_checkout', id: 2144015});
         if (window.tracker) window.tracker.event('initiate_checkout');
       }
 
