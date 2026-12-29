@@ -4,7 +4,7 @@
   let offer = {};
   function render() {
     const valid = Number.isSafeInteger(offer.bottles) && offer.bottles >= 0;
-    const html = valid ? '<b>RecallCare Bottles Remaining:</b> ' + offer.bottles : original;
+    const html = valid ? '<b>PrimeHoney HT Bottles Remaining:</b> ' + offer.bottles : original;
     for (const line of lines) {
       if (line.innerHTML !== html) line.innerHTML = html;
     }
