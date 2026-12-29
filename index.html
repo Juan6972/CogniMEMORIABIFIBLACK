@@ -233,8 +233,15 @@
       <section class="rc" aria-labelledby="rc-heading">
         <p class="vsl-sr-only" role="status" data-offer-notice="RecallCare packages are now available below the video."></p>
         <header>
-          <h2 id="rc-heading">Choose Your Discounted RecallCare Package</h2>
-          <div>Compare 60, 90 and 180-day supplies</div>
+          <h2 id="rc-heading">Choose Your Discounted RecallCare Package With <span id="rc-promo">Our Special Offer!</span></h2>
+          <div class="rc-availability">
+            <svg width="22" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 2h16M4 22h16M6 2c0 8 6 8 6 10S6 14 6 22M18 2c0 8-6 8-6 10s6 2 6 10"/>
+              <path fill="currentColor" stroke="none" d="M8 6h8l-4 4zm0 14 4-4 4 4z"/>
+            </svg>
+            <span id="rc-count" aria-live="polite"><b>RecallCare Packages:</b> 2, 3 or 6 Bottles</span>
+          </div>
+          <script defer src="assets/recall/availability.js"></script>
         </header>
         <div class="rc-shipping">
           <svg viewBox="0 0 100 66" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

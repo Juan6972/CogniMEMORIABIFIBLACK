@@ -70,3 +70,12 @@ body.is-revealed.is-stripped .vsl-video { position: relative; }
   .rc-info>div,.rc-info>a { flex-direction:column; gap:16px; text-align:center; }
   .rc-info img,.rc-info svg { width:118px; }
 }
+.rc header h2 { max-width: 980px; text-wrap: initial; margin-bottom: 20px; }
+.rc-availability { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.rc-availability svg { flex: none; }
+@media (min-width: 1050px) {
+  #rc-promo { display: block; }
+}
+@media (max-width: 500px) {
+  .rc-availability { gap: 6px; flex-direction: column; }
+}
