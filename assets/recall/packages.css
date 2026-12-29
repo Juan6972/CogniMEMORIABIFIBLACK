@@ -117,7 +117,7 @@ body.is-revealed.is-stripped .vsl-video { position: relative; }
   transform:rotate(45deg);
 }
 #faq details[open] summary::after { transform:rotate(225deg); }
-#faq details:first-of-type[open] summary, #faq summary:is(:hover,:focus-visible) { background:#e7f1ff; color:#075bcc; }
+#faq details[open] summary, #faq summary:is(:hover,:focus-visible) { background:#e7f1ff; color:#075bcc; box-shadow:0 4px #c5dcff; }
 #faq summary:focus-visible { outline:3px solid #12356e; }
 #faq p { margin:0; padding:16px 22px 24px; text-align:center; font:inherit; }
 #faq a { color:#0755ac; text-decoration:underline; }
