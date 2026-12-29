@@ -127,6 +127,25 @@
       }
 
       @media (max-width: 600px) {
+        .vsl-video .wrap.vsl-video__gutter {
+          width: 95%;
+          max-width: none;
+          padding-inline: 0;
+        }
+
+        #video.vsl-video__box {
+          max-width: none;
+          aspect-ratio: 4 / 5;
+          border-radius: 0;
+          background: #000;
+        }
+
+        /* Fit the full 9:16 VTurb embed inside the 4:5 frame. */
+        #video vturb-smartplayer {
+          width: 70.3125% !important;
+          --player-vertical-width: 100% !important;
+        }
+
         body.is-stripped .vsl-video {
           position: relative;
         }
