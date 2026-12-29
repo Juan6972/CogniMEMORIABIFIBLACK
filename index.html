@@ -233,13 +233,13 @@
       <section class="rc" aria-labelledby="rc-heading">
         <p class="vsl-sr-only" role="status" data-offer-notice="RecallCare packages are now available below the video."></p>
         <header>
-          <h2 id="rc-heading">Choose Your Discounted RecallCare Package With <span id="rc-promo">Our Special Offer!</span></h2>
+          <h2 id="rc-heading">Choose Your Discounted RecallCare Package With <span class="rc-promo">Our Special Offer!</span></h2>
           <div class="rc-availability">
             <svg width="22" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M4 2h16M4 22h16M6 2c0 8 6 8 6 10S6 14 6 22M18 2c0 8-6 8-6 10s6 2 6 10"/>
               <path fill="currentColor" stroke="none" d="M8 6h8l-4 4zm0 14 4-4 4 4z"/>
             </svg>
-            <span id="rc-count" aria-live="polite"><b>RecallCare Packages:</b> 2, 3 or 6 Bottles</span>
+            <span class="rc-count" aria-live="polite"><b>RecallCare Packages:</b> 2, 3 or 6 Bottles</span>
           </div>
           <script defer src="assets/recall/availability.js"></script>
         </header>
@@ -320,21 +320,6 @@
         </div>
       </section>
     </div>
-
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        if (window.tracker) window.tracker.event('content_view');
-      }, { once: true });
-
-      function trackCheckout() {
-        window._tfa.push({notify: 'event', name: 'start_checkout', id: 2144015});
-        if (window.tracker) window.tracker.event('initiate_checkout');
-      }
-
-      document.querySelectorAll('.vsl-cta .buylink, .rc-buy').forEach(function (button) {
-        button.addEventListener('click', trackCheckout);
-      });
-    </script>
 
     <section class="comments vsl-comments">
       <div class="wrap">
@@ -558,6 +543,34 @@
         </div>
       </div>
     </section>
+
+    <script>
+      // Reuse the offer before checkout tracking and deferred scripts initialize.
+      (() => {
+        const copy = document.querySelector('.rc-immediate').cloneNode(true);
+        copy.querySelector('script').remove();
+        copy.querySelector('.rc').setAttribute('aria-labelledby', 'rc-heading-bottom');
+        copy.querySelector('#rc-heading').id = 'rc-heading-bottom';
+        copy.querySelector('#rc-packages').id = 'rc-packages-bottom';
+        copy.querySelector('.rc-info > a').href = '#rc-packages-bottom';
+        document.querySelector('.vsl-comments').after(copy);
+      })();
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.tracker) window.tracker.event('content_view');
+      }, { once: true });
+
+      function trackCheckout() {
+        window._tfa.push({notify: 'event', name: 'start_checkout', id: 2144015});
+        if (window.tracker) window.tracker.event('initiate_checkout');
+      }
+
+      document.querySelectorAll('.vsl-cta .buylink, .rc-buy').forEach(function (button) {
+        button.addEventListener('click', trackCheckout);
+      });
+    </script>
 
     <footer class="foot">
       <div class="wrap">

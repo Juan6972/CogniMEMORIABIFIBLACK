@@ -1,11 +1,13 @@
 (() => {
-  const line = document.getElementById('rc-count');
-  const original = line.innerHTML;
+  const lines = document.querySelectorAll('.rc-count');
+  const original = lines[0].innerHTML;
   let offer = {};
   function render() {
     const valid = Number.isSafeInteger(offer.bottles) && offer.bottles >= 0;
     const html = valid ? '<b>RecallCare Bottles Remaining:</b> ' + offer.bottles : original;
-    if (line.innerHTML !== html) line.innerHTML = html;
+    for (const line of lines) {
+      if (line.innerHTML !== html) line.innerHTML = html;
+    }
   }
   async function refresh() {
     try {
