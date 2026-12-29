@@ -147,6 +147,7 @@
     <script src="https://cdn.nlabs.cloud/assets/main/js/vturb.min.js" defer></script>
     <script src="https://cdn.nlabs.cloud/assets/main/js/affiliate-trackcontrol.min.js" defer></script>
     <script src="assets/main/js/vsl-pitch.js" defer></script>
+  <link rel="stylesheet" href="assets/recall/packages.css" />
   </head>
 
   <body>
@@ -229,28 +230,87 @@
 
 <!-- Offer. Opened by vturb.min.js at data-vdelay (00:58:08:03 @ 29.97 fps). -->
     <div class="esconder" data-reveal-scroll="top" data-reveal-scroll-delay="780">
-      <section class="vsl-cta" aria-label="Claim your bottles">
-        <a class="vsl-cta__button buylink" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=14394&amp;product_codename=rec6&amp;redirect=aHR0cHM6Ly9iZy5yZWNhbGxjYXJlLnN0b3JlL2ZhLWZlNi1yYzY=&amp;aff_id=741963" title="3 + 3 Bottles"
-          ><span data-fit-line>CLAIM MY BOTTLES NOW</span></a
-        >
-        <p
-          class="vsl-sr-only"
-          role="status"
-          aria-live="polite"
-          data-offer-notice="Your order option is now available below the video."
-        ></p>
-        <p class="vsl-cta__stock" data-fit-line>
-          <span class="vsl-cta__dot" aria-hidden="true"></span>Only
-          <strong
-            data-stock="88"
-            data-stock-floor="6"
-            data-stock-profile="steady"
-            data-stock-key="memoflw_offers_left_v1"
-            aria-live="polite"
-            >88</strong
-          >
-          spots left!
-        </p>
+      <section class="rc" aria-labelledby="rc-heading">
+        <p class="vsl-sr-only" role="status" data-offer-notice="RecallCare packages are now available below the video."></p>
+        <header>
+          <h2 id="rc-heading">Choose Your Discounted RecallCare Package</h2>
+          <div>Compare 60, 90 and 180-day supplies</div>
+        </header>
+        <div class="rc-shipping">
+          <svg viewBox="0 0 100 66" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 12h51v37H34m-18 0H9V36m54-26v40h9m16 0h8V35L83 21H63m10 1v13h22M3 21h19M7 29h10"/>
+            <circle cx="25" cy="50" r="9"/><circle cx="80" cy="50" r="9"/><path d="m31 29 6 6 13-14"/>
+          </svg>
+          <div>Enjoy <strong>FREE SHIPPING</strong> on 3 and 6-Bottle Orders!
+            <small>Get the lowest price per bottle with the 6-bottle package.</small>
+          </div>
+        </div>
+        <div class="rc-grid" id="rc-packages">
+          <article class="rc-card">
+            <div class="rc-label">Basic</div>
+            <h3>2 BOTTLES</h3>
+            <div>60 DAY SUPPLY</div>
+            <img class="rc-kit" src="assets/recall/kit-2.webp" alt="2 bottles of RecallCare">
+            <div class="rc-price"><sup>$</sup>79<span>PER<br>BOTTLE</span></div>
+            <div class="rc-details">
+              <div>YOU SAVE $200!</div>
+              <div>SHIPPING AT CHECKOUT</div>
+              <div>60-DAY GUARANTEE</div>
+            </div>
+            <a class="rc-buy buylink" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=14394&amp;product_codename=rec2&amp;redirect=aHR0cHM6Ly9iZy5yZWNhbGxjYXJlLnN0b3JlL2ZiLWZlMTIzLXJjNg==&amp;aff_id=741963" aria-label="Add 2 bottles of RecallCare to cart for $158">ADD TO CART</a>
+            <img class="rc-cards" src="assets/recall/cards.webp" alt="Visa, Mastercard, American Express and Discover">
+            <div class="rc-total">Total: <del>$358</del> <b>$158</b></div>
+            <b>+ SHIPPING</b>
+          </article>
+          <article class="rc-card rc-best">
+            <div class="rc-label">BEST VALUE!</div>
+            <h3>6 BOTTLES</h3>
+            <div>180 DAY SUPPLY</div>
+            <img class="rc-kit" src="assets/recall/kit-6.webp" alt="6 bottles of RecallCare">
+            <div class="rc-price"><sup>$</sup>49<span>PER<br>BOTTLE</span></div>
+            <div class="rc-details">
+              <div>YOU SAVE $780!</div>
+              <div>FREE SHIPPING</div>
+              <div>60-DAY GUARANTEE</div>
+            </div>
+            <a class="rc-buy buylink" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=14394&amp;product_codename=rec6&amp;redirect=aHR0cHM6Ly9iZy5yZWNhbGxjYXJlLnN0b3JlL2ZhLWZlNi1yYzY=&amp;aff_id=741963" aria-label="Add 6 bottles of RecallCare to cart for $294">ADD TO CART</a>
+            <img class="rc-cards" src="assets/recall/cards.webp" alt="Visa, Mastercard, American Express and Discover">
+            <div class="rc-total">Total: <del>$1074</del> <b>$294</b></div>
+            <b>+ FREE SHIPPING</b>
+          </article>
+          <article class="rc-card">
+            <div class="rc-label">Standard</div>
+            <h3>3 BOTTLES</h3>
+            <div>90 DAY SUPPLY</div>
+            <img class="rc-kit" src="assets/recall/kit-3.webp" alt="3 bottles of RecallCare">
+            <div class="rc-price"><sup>$</sup>69<span>PER<br>BOTTLE</span></div>
+            <div class="rc-details">
+              <div>YOU SAVE $330!</div>
+              <div>FREE SHIPPING</div>
+              <div>60-DAY GUARANTEE</div>
+            </div>
+            <a class="rc-buy buylink" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=14394&amp;product_codename=rec3&amp;redirect=aHR0cHM6Ly9iZy5yZWNhbGxjYXJlLnN0b3JlL2ZiLWZlMTIzLXJjNg==&amp;aff_id=741963" aria-label="Add 3 bottles of RecallCare to cart for $207">ADD TO CART</a>
+            <img class="rc-cards" src="assets/recall/cards.webp" alt="Visa, Mastercard, American Express and Discover">
+            <div class="rc-total">Total: <del>$537</del> <b>$207</b></div>
+            <b>+ FREE SHIPPING</b>
+          </article>
+        </div>
+        <div class="rc-info">
+          <div>
+            <img src="assets/recall/guarantee.webp" alt="60-day guarantee">
+            <div>
+              <h2>100% Satisfaction Guarantee<br><strong>60-Day Satisfaction Promise</strong></h2>
+              <p>If you're not satisfied with your purchase, <a href="https://recallcare.store/contact.html">contact RecallCare</a> within 60 days of your original purchase date. See the <a href="https://recallcare.store/refund.html">refund policy</a> for details.</p>
+            </div>
+          </div>
+          <a href="#rc-packages">
+            <svg viewBox="0 0 100 66" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 12h51v37H34m-18 0H9V36m54-26v40h9m16 0h8V35L83 21H63m10 1v13h22M3 21h19M7 29h10"/>
+            <circle cx="25" cy="50" r="9"/><circle cx="80" cy="50" r="9"/><path d="m31 29 6 6 13-14"/>
+          </svg>
+            <div><h2>Choose Your RecallCare Package</h2>Get free shipping on orders of 3 or 6 bottles.</div>
+          </a>
+        </div>
       </section>
     </div>
 
@@ -264,7 +324,7 @@
         if (window.tracker) window.tracker.event('initiate_checkout');
       }
 
-      document.querySelectorAll('.vsl-cta .buylink').forEach(function (button) {
+      document.querySelectorAll('.vsl-cta .buylink, .rc-buy').forEach(function (button) {
         button.addEventListener('click', trackCheckout);
       });
     </script>
