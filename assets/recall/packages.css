@@ -77,5 +77,12 @@ body.is-revealed.is-stripped .vsl-video { position: relative; }
   #rc-promo { display: block; }
 }
 @media (max-width: 500px) {
-  .rc-availability { gap: 6px; flex-direction: column; }
+  .rc-availability { gap: 8px; font-size: clamp(14px, 4vw, 16px); }
+}
+@keyframes rc-hourglass {
+  0%, 60% { transform: rotate(0deg); }
+  100% { transform: rotate(180deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rc-availability svg { animation: rc-hourglass 2.4s ease-in-out infinite; }
 }
