@@ -33,7 +33,9 @@ body.is-revealed.is-stripped .vsl-video { position: relative; }
 .rc-best { background:radial-gradient(ellipse at center,#248fbb,var(--navy)); color:white; border-color:#1294d0; }
 .rc-best .rc-label { background:white; color:#0878ad; margin:0; padding:9px; }
 .rc h3 { color:inherit; font:bold 28px/1 Arial; margin:16px 0 0; }
-.rc-kit { display:block; width:96%; height:205px; margin:12px auto 0; object-fit:contain; }
+.rc-kit { display:grid; place-items:center; width:96%; height:205px; margin:12px auto 0; }
+.rc-kit img { grid-area:1 / 1; width:min(48%, 142px); height:auto; transform:translateX(var(--offset)) scale(var(--scale)); filter:drop-shadow(0 4px 4px #0003); }
+.rc-best .rc-kit img { width:min(37%, 170px); }
 .rc-best .rc-kit { height:245px; }
 .rc-price { display:flex; justify-content:center; align-items:center; font:bold 64px/1 Arial; }
 .rc-price sup { font: bold 36px Arial; align-self:flex-start; position:static; }
