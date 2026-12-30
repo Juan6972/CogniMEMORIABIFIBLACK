@@ -151,10 +151,6 @@
         }
       }
 
-      body:not(.pitch-open) .vsl-cta--above,
-      body:not(.pitch-open) .rc-offer {
-        display: none !important;
-      }
       .vsl-cta--above .claim-product {
         display: flex;
         align-items: center;
@@ -259,31 +255,6 @@
             <div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div>
           </vturb-smartplayer>
           <script>
-            (() => {
-              const player = document.querySelector('vturb-smartplayer');
-              // 00:58:08:03 at 30000/1001 fps. Never count wall-clock time.
-              const pitch = 3488.1001;
-              // Preview only this page load. Refresh restores the regular pitch.
-              if (location.hash === '#preview-pitch') {
-                document.body.classList.add('pitch-open');
-                history.replaceState(history.state, '', location.pathname + location.search);
-                return;
-              }
-              const events = ['video:timeupdate-ms', 'video:timeupdate', 'video:seeked', 'video:play'];
-              let frame;
-              function check(event) {
-                cancelAnimationFrame(frame);
-                const time = event?.detail?.time ?? player.currentTime;
-                if (!Number.isFinite(time)) return;
-                if (time >= pitch) {
-                  events.forEach(name => player.removeEventListener(name, check));
-                  document.body.classList.add('pitch-open');
-                } else if (time >= pitch - 2 && !player.paused) {
-                  frame = requestAnimationFrame(() => check());
-                }
-              }
-              events.forEach(name => player.addEventListener(name, check));
-            })();
             document.querySelector('vturb-smartplayer').addEventListener('video:play', function () {
               window._tfa.push({notify: 'event', name: 'video_play', id: 2144015});
             }, { once: true });
@@ -293,7 +264,6 @@
       </div>
     </section>
 
-    <!-- Both offers share the same playback trigger. -->
     <div class="rc-offer">
       <section class="rc" aria-labelledby="rc-heading">
         <p class="vsl-sr-only" role="status" data-offer-notice="PrimeHoney HT packages are now available below the video."></p>
