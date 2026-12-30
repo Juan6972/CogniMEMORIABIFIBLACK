@@ -155,10 +155,23 @@
       body:not(.pitch-open) .rc-offer {
         display: none !important;
       }
-      body.pitch-open .vsl-cta--above .vsl-cta__button {
-        opacity: 1;
-        transition-delay: 0s;
+      .vsl-cta--above .claim-product {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: auto;
+        width: min(100%, 520px);
+        min-height: 60px;
+        background: #ffcb45;
+        border: 2px solid #103376;
+        border-radius: 999px;
+        color: #103376;
+        font: 800 clamp(18px, 4vw, 22px)/1.2 Arial, sans-serif;
+        text-decoration: none;
       }
+      .claim-product:hover { background: #ffda73; }
+      .claim-product:focus-visible { outline: 3px solid #258fbc; outline-offset: 3px; }
     </style>
 
     <!-- H&W:
@@ -231,9 +244,12 @@
     </section>
 
     <section class="vsl-cta vsl-cta--above" aria-label="Claim your bottles">
-      <a class="vsl-cta__button buylink" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=12851&amp;product_codename=PP_PHZ6UNITS_AFF&amp;redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL3Boei1hZmYtYnV5LXVwMS8=&amp;aff_id=34&amp;subid5=b2lkPW9mZl8wNzU0OTY0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfMzQzNTY3Nw%3D%3D" title="3 + 3 Bottles"
-        ><span data-fit-line>CLAIM MY BOTTLES NOW</span></a
-      >
+      <a class="claim-product" href="#rc-packages">
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+          <path d="M2 3l8 8 8-8" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        CLAIM PRODUCT
+      </a>
     </section>
 
     <section class="vsl-video">
@@ -624,7 +640,7 @@
         if (window.tracker) window.tracker.event('initiate_checkout');
       }
 
-      document.querySelectorAll('.vsl-cta .buylink, .rc-buy').forEach(function (button) {
+      document.querySelectorAll('.rc-buy').forEach(function (button) {
         button.addEventListener('click', trackCheckout);
       });
     </script>
