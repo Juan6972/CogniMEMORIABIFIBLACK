@@ -151,8 +151,13 @@
         }
       }
 
-      body:not(.is-revealed) .vsl-cta--above {
-        display: none;
+      body:not(.pitch-open) .vsl-cta--above,
+      body:not(.pitch-open) .rc-offer {
+        display: none !important;
+      }
+      body.pitch-open .vsl-cta--above .vsl-cta__button {
+        opacity: 1;
+        transition-delay: 0s;
       }
     </style>
 
@@ -238,6 +243,25 @@
             <div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div>
           </vturb-smartplayer>
           <script>
+            (() => {
+              const player = document.querySelector('vturb-smartplayer');
+              // 00:58:08:03 at 30000/1001 fps. Never count wall-clock time.
+              const pitch = 3488.1001;
+              const events = ['video:timeupdate-ms', 'video:timeupdate', 'video:seeked', 'video:play'];
+              let frame;
+              function check(event) {
+                cancelAnimationFrame(frame);
+                const time = event?.detail?.time ?? player.currentTime;
+                if (!Number.isFinite(time)) return;
+                if (time >= pitch) {
+                  events.forEach(name => player.removeEventListener(name, check));
+                  document.body.classList.add('pitch-open');
+                } else if (time >= pitch - 2 && !player.paused) {
+                  frame = requestAnimationFrame(() => check());
+                }
+              }
+              events.forEach(name => player.addEventListener(name, check));
+            })();
             document.querySelector('vturb-smartplayer').addEventListener('video:play', function () {
               window._tfa.push({notify: 'event', name: 'video_play', id: 2144015});
             }, { once: true });
@@ -247,8 +271,8 @@
       </div>
     </section>
 
-    <!-- Temporary immediate offer preview. -->
-    <div class="rc-immediate">
+    <!-- Both offers share the same playback trigger. -->
+    <div class="rc-offer">
       <section class="rc" aria-labelledby="rc-heading">
         <p class="vsl-sr-only" role="status" data-offer-notice="PrimeHoney HT packages are now available below the video."></p>
         <header>
@@ -580,7 +604,7 @@
     <script>
       // Reuse the offer before checkout tracking and deferred scripts initialize.
       (() => {
-        const copy = document.querySelector('.rc-immediate').cloneNode(true);
+        const copy = document.querySelector('.rc-offer').cloneNode(true);
         copy.querySelector('script').remove();
         copy.querySelector('.rc').setAttribute('aria-labelledby', 'rc-heading-bottom');
         copy.querySelector('#rc-heading').id = 'rc-heading-bottom';
