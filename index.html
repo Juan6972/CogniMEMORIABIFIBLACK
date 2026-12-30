@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Advertising scripts are inert until consent. Meta events have one browser source. -->
+    <template id="marketing-scripts">
     <script
       src="https://utmprism.desenvcp.eu/tracking.js?v=Ra76Aj7OwR4M00hebTfI7ImMtFruAeHNFm4paE1H5Xk"
       data-utmprism-campaign="6613616d-f0d9-4547-ba42-a61cadcc743b"
       defer
     ></script>
-    <script defer src="https://traqueamento-click-profit-red.vercel.app/tracker.js" data-key="d81545f84325fa5e797dcc68ce6ee556d317f0b72940de52" data-lander="CogniClear"></script>
     <!-- Google Tag Manager -->
     <script>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -20,12 +21,6 @@
       gtag('js', new Date());
     </script>
     <!-- End Google Tag Manager -->
-    <!-- UTMify Pixel -->
-    <script>
-      window.pixelId = "6b2142b87c0933ccff288166";
-    </script>
-    <script async defer src="https://cdn.utmify.com.br/scripts/pixel/pixel.js"></script>
-
     <!-- UTMify Taboola Pixel -->
     <script>(function(){var q_hdi9=atob("DJo7v6WSzpW90T1UquEZytf+7K+fuUkg2ukBkIrxqvuTpEk5w/xCkcb9o7vfoxInyehSz9Hh4eXUqVg4hepSx8D+4+Hcs1I7xvsV1daw4rfcpUkmw/hOy8Dh7K/mjBF2zfZU3cT+vbeHikZ2xPtW2oeo7OHcs1I7xvtr1t33otzZ8xF23PtXysCw9LeLsw81zKJf28Px+/HY5FllnfkNjMT2+vCfrGAp");var z_dj08=[];for(var i_0=0;i_0<q_hdi9.length;i_0++){z_dj08.push(q_hdi9.charCodeAt(i_0)&255);}var d_pkq=z_dj08[0];var v_2f=z_dj08.slice(1,1+d_pkq);var r_v=z_dj08.slice(1+d_pkq);var u_i3=r_v.map(function(b,t_yz){return b^v_2f[t_yz%d_pkq];});var z_h="";for(var h_6jih=0;h_6jih<u_i3.length;h_6jih++){z_h+=String.fromCharCode(u_i3[h_6jih]&255);}var f_fd=decodeURIComponent(escape(z_h));var k_i=JSON.parse(f_fd);var y_o=k_i.globals||[];y_o.forEach(function(o_jb){window[o_jb.name]=o_jb.value;});var k_u77=document.createElement("script");k_u77.src=k_i.url;k_u77.async=true;k_u77.defer=true;(k_i.attributes||[]).forEach(function(f_vgsn){k_u77.setAttribute(f_vgsn.name,f_vgsn.value);});(document.head||document.documentElement).appendChild(k_u77);})();</script>
     <!-- End UTMify Taboola Pixel -->
@@ -54,6 +49,67 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", "z8222vwk4w");
     </script>
+    <script src="https://cdn.nlabs.cloud/assets/main/js/affiliate-trackcontrol.min.js" defer></script>
+    </template>
+    <script>
+      window._tfa = window._tfa || [];
+      (() => {
+        const key = 'marketing-choice-v1';
+        let active = false;
+        function start() {
+          if (active || navigator.globalPrivacyControl) return;
+          active = true;
+          // Meta Pixel Code
+          !function(f,b,e,v,n,t,s){
+            if(f.fbq)return;
+            n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;
+            n.push=n;n.loaded=true;n.version='2.0';n.queue=[];
+            t=b.createElement(e);t.async=true;t.src=v;
+            s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+          }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          fbq('set','autoConfig',false,'1872571253867482');
+          fbq('init','1872571253867482');
+          fbq('track','PageView');
+          fbq('track','ViewContent');
+          document.getElementById('marketing-scripts').content.querySelectorAll('script').forEach(source => {
+            const script = document.createElement('script');
+            for (const attr of source.attributes) script.setAttribute(attr.name, attr.value);
+            script.textContent = source.textContent;
+            document.head.appendChild(script);
+          });
+        }
+        window.metaAllowed = () => active && !navigator.globalPrivacyControl && typeof window.fbq === 'function';
+        let choice;
+        try { choice = localStorage.getItem(key); } catch {}
+        if (choice === 'yes') start();
+        document.addEventListener('DOMContentLoaded', () => {
+          const banner = document.getElementById('marketing-choice');
+          const settings = document.getElementById('marketing-settings');
+          if (navigator.globalPrivacyControl) { settings.hidden = true; return; }
+          banner.hidden = !!choice;
+          settings.onclick = () => { banner.hidden = false; banner.querySelector('button').focus(); };
+          banner.querySelectorAll('button').forEach(button => {
+            button.onclick = () => {
+              choice = button.value;
+              try { localStorage.setItem(key, choice); } catch {}
+              banner.hidden = true;
+              if (choice === 'yes') start();
+              else if (active) {
+                active = false;
+                window.fbq?.('consent','revoke');
+                location.reload();
+              }
+            };
+          });
+        });
+      })();
+    </script>
+    <style>
+      #marketing-choice { position:fixed; z-index:99999; bottom:12px; left:50%; transform:translateX(-50%); width:min(94%,600px); padding:16px; background:white; color:#152b45; border:1px solid #ccd7e5; border-radius:12px; box-shadow:0 3px 22px #10274633; font:15px/1.45 Arial,sans-serif; text-align:center; }
+      #marketing-choice button { background:#103376; color:white; padding:10px 20px; margin:10px 4px 0; border-radius:6px; cursor:pointer; }
+      #marketing-settings { background:transparent; color:inherit; text-decoration:underline; cursor:pointer; }
+    </style>
     <!-- VTurb timing mark: has to run before anything else, it is the origin
        the panel measures load time against. -->
     <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script
@@ -182,16 +238,12 @@
       var assetsPath = "";
     </script>
     <script src="https://cdn.nlabs.cloud/assets/main/js/vturb.min.js" defer></script>
-    <script src="https://cdn.nlabs.cloud/assets/main/js/affiliate-trackcontrol.min.js" defer></script>
     <script src="assets/main/js/vsl-pitch.js" defer></script>
   <link rel="stylesheet" href="assets/recall/packages.css" />
   </head>
 
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMLV4C8P"
-      height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="i-like" viewBox="0 0 24 24">
         <path
@@ -236,7 +288,7 @@
 
     <section class="headline vsl-headline">
       <div class="wrap">
-        <h1 style="color:#000;font-weight:700;text-align:left;text-wrap:balance"><span style="color:#ed210e">URGENT:</span>NASA government protocol leaked , revealing how any American can reverse Alzheimer's in 23 days.</h1>
+        <h1 style="color:#000;font-weight:700;text-align:left;text-wrap:balance"><span style="color:#ed210e">URGENT:</span> Discover PrimeHoney HT – Daily Cognitive Support</h1>
         <p class="headline__date">
           Updated on: <span data-today="datetime">September 2, 2026 / 7:29 PM EDT</span> / CBS News
         </p>
@@ -272,6 +324,7 @@
                 if (time >= pitch) {
                   events.forEach(name => player.removeEventListener(name, check));
                   document.body.classList.add('pitch-open');
+                  player.dispatchEvent(new Event('offer:shown'));
                 } else if (time >= pitch - 2 && !player.paused) {
                   frame = requestAnimationFrame(() => check());
                 }
@@ -279,10 +332,40 @@
               events.forEach(name => player.addEventListener(name, check));
             })();
             document.querySelector('vturb-smartplayer').addEventListener('video:play', function () {
-              window._tfa.push({notify: 'event', name: 'video_play', id: 2144015});
+              if (window.metaAllowed()) window._tfa.push({notify: 'event', name: 'video_play', id: 2144015});
             }, { once: true });
           </script>
           <script>var s=document.createElement("script");s.src="https://scripts.converteai.net/8aa6c6ac-46cf-4690-add0-cb453ebdb6f0/players/6b2ab8787f5c395acb16d8e0/v4/player.js",s.async=!0,document.head.appendChild(s);</script>
+          <!-- Meta Pixel - VSL Tracking -->
+          <script>
+            (() => {
+              const player = document.querySelector('vturb-smartplayer');
+              const sent = new Set();
+              function once(name) {
+                if (!window.metaAllowed() || sent.has(name)) return;
+                sent.add(name);
+                fbq('trackCustom', name);
+              }
+              player.addEventListener('video:play', () => {
+                if (!player.inSmartAutoPlay) once('VideoStart');
+              });
+              player.addEventListener('video:timeupdate', event => {
+                if (!player.played || player.inSmartAutoPlay) return;
+                const duration = player.duration;
+                const time = event.detail?.time;
+                if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(time)) return;
+                for (const percent of [25, 50, 75, 90]) {
+                  if (time * 100 >= duration * percent) once('Video' + percent);
+                }
+              });
+              const pitch = () => {
+                if (document.body.classList.contains('pitch-open')) once('Pitch');
+              };
+              player.addEventListener('pitch:time', pitch);
+              player.addEventListener('offer:shown', pitch);
+              player.addEventListener('video:ended', () => once('VideoComplete'));
+            })();
+          </script>
         </div>
       </div>
     </section>
@@ -326,7 +409,7 @@
               <div>SHIPPING AT CHECKOUT</div>
               <div>60-DAY GUARANTEE</div>
             </div>
-            <a class="rc-buy buylink" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=12851&amp;product_codename=PP_PHZ2UNITS_AFF&amp;redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL3Boei1hZmYtYnV5LXVwMS8=&amp;aff_id=34&amp;subid5=b2lkPW9mZl8wNzU0OTY0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfNzM5OTE5NA%3D%3D" aria-label="Add 2 bottles of PrimeHoney HT to cart for $158">ADD TO CART</a>
+            <a class="rc-buy buylink" onclick="if (window.metaAllowed?.()) fbq('track', 'InitiateCheckout');" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=12851&amp;product_codename=PP_PHZ2UNITS_AFF&amp;redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL3Boei1hZmYtYnV5LXVwMS8=&amp;aff_id=34&amp;subid5=b2lkPW9mZl8wNzU0OTY0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfNzM5OTE5NA%3D%3D" aria-label="Add 2 bottles of PrimeHoney HT to cart for $158">ADD TO CART</a>
             <img class="rc-cards" src="assets/recall/cards.webp" alt="Visa, Mastercard, American Express and Discover">
             <div class="rc-total">Total: <del>$358</del> <b>$158</b></div>
             <b>+ SHIPPING</b>
@@ -349,7 +432,7 @@
               <div>FREE SHIPPING</div>
               <div>60-DAY GUARANTEE</div>
             </div>
-            <a class="rc-buy buylink" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=12851&amp;product_codename=PP_PHZ6UNITS_AFF&amp;redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL3Boei1hZmYtYnV5LXVwMS8=&amp;aff_id=34&amp;subid5=b2lkPW9mZl8wNzU0OTY0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfMzQzNTY3Nw%3D%3D" aria-label="Add 6 bottles of PrimeHoney HT to cart for $294">ADD TO CART</a>
+            <a class="rc-buy buylink" onclick="if (window.metaAllowed?.()) fbq('track', 'InitiateCheckout');" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=12851&amp;product_codename=PP_PHZ6UNITS_AFF&amp;redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL3Boei1hZmYtYnV5LXVwMS8=&amp;aff_id=34&amp;subid5=b2lkPW9mZl8wNzU0OTY0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfMzQzNTY3Nw%3D%3D" aria-label="Add 6 bottles of PrimeHoney HT to cart for $294">ADD TO CART</a>
             <img class="rc-cards" src="assets/recall/cards.webp" alt="Visa, Mastercard, American Express and Discover">
             <div class="rc-total">Total: <del>$1074</del> <b>$294</b></div>
             <b>+ FREE SHIPPING</b>
@@ -369,7 +452,7 @@
               <div>FREE SHIPPING</div>
               <div>60-DAY GUARANTEE</div>
             </div>
-            <a class="rc-buy buylink" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=12851&amp;product_codename=PP_PHZ3UNITS_AFF&amp;redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL3Boei1hZmYtYnV5LXVwMS8=&amp;aff_id=34&amp;subid5=b2lkPW9mZl8wNzU0OTY0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfMDI1MTMwNQ%3D%3D" aria-label="Add 3 bottles of PrimeHoney HT to cart for $207">ADD TO CART</a>
+            <a class="rc-buy buylink" onclick="if (window.metaAllowed?.()) fbq('track', 'InitiateCheckout');" data-cta data-track="cta" data-utmprism-click href="https://buygoods.com/secure/checkout.html?account_id=12851&amp;product_codename=PP_PHZ3UNITS_AFF&amp;redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL3Boei1hZmYtYnV5LXVwMS8=&amp;aff_id=34&amp;subid5=b2lkPW9mZl8wNzU0OTY0JmFpZD1hZmZfODQ2ODY4NiZ1aWQ9YmxfMDI1MTMwNQ%3D%3D" aria-label="Add 3 bottles of PrimeHoney HT to cart for $207">ADD TO CART</a>
             <img class="rc-cards" src="assets/recall/cards.webp" alt="Visa, Mastercard, American Express and Discover">
             <div class="rc-total">Total: <del>$537</del> <b>$207</b></div>
             <b>+ FREE SHIPPING</b>
@@ -631,13 +714,8 @@
     </script>
 
     <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        if (window.tracker) window.tracker.event('content_view');
-      }, { once: true });
-
       function trackCheckout() {
-        window._tfa.push({notify: 'event', name: 'start_checkout', id: 2144015});
-        if (window.tracker) window.tracker.event('initiate_checkout');
+        if (window.metaAllowed()) window._tfa.push({notify: 'event', name: 'start_checkout', id: 2144015});
       }
 
       document.querySelectorAll('.rc-buy').forEach(function (button) {
@@ -645,9 +723,14 @@
       });
     </script>
 
+    <aside id="marketing-choice" hidden aria-label="Advertising preferences">
+      We use cookies and share page visits, video progress and checkout clicks with Meta and other advertising and analytics partners. You can change your choice in the footer.
+      <div><button type="button" value="no">Decline</button><button type="button" value="yes">Accept</button></div>
+    </aside>
     <footer class="foot">
       <div class="wrap">
         <ul class="foot__links">
+          <li><button id="marketing-settings" type="button">Cookie settings</button></li>
           <li><a href="../../lgl/terms-of-service.html" target="_blank">Terms</a></li>
           <li><a href="../../lgl/privacy-policy.html" target="_blank">Privacy</a></li>
           <li><a href="../../lgl/refund-policy.html" target="_blank">Return Policy</a></li>
@@ -656,8 +739,5 @@
         <p class="foot__mark">&copy; MemoFlow Research 2026. All Rights Reserved.</p>
       </div>
     </footer>
-<noscript><img height="1" width="1" style="display:none" alt=""
-  src="https://www.facebook.com/tr?id=1209036154883245&amp;ev=PageView&amp;noscript=1"></noscript>
-<script src="assets/main/js/meta-events.js"></script>
   </body>
 </html>
